@@ -194,6 +194,8 @@ data "aws_iam_policy_document" "deploy_state" {
 }
 
 data "aws_iam_policy_document" "deploy_iam" {
+  #checkov:skip=CKV_AWS_356:ReadIam only: Terraform refreshes any role or policy it references, and PowerUserAccess grants no IAM reads.
+
   statement {
     sid       = "ReadIam"
     actions   = ["iam:Get*", "iam:List*"]
