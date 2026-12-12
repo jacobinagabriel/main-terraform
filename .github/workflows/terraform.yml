@@ -30,6 +30,10 @@ jobs:
             echo "::endgroup::"
           done
       - name: Lint
+        env:
+          # tflint --init downloads the aws ruleset through the GitHub API; anonymous
+          # calls share the runner IP's rate limit and fail at random.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           tflint --init
           tflint --recursive --format compact
