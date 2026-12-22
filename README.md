@@ -26,6 +26,8 @@ The shared network is published to SSM Parameter Store, so app repos read it wit
 | `/main-terraform/prod/iam/app_role_boundary_arn` | String (set it as `permissions_boundary` on every `aws_iam_role`) |
 | `/main-terraform/prod/iam/github_plan_role_arn`, `github_deploy_role_arn` | String |
 
+Athena can query Amazon S3 Tables through the account-wide Glue catalog `s3tablescatalog` (`infra/s3tables.tf`, IAM access, no Lake Formation): `SELECT ... FROM "s3tablescatalog/<table-bucket>"."<namespace>"."<table>"`.
+
 Each app listed in `app_repositories` (today: `source-app`) gets its own ECR repository with immutable tags, scan on push, and a lifecycle policy that keeps the last 20 images.
 
 The VPC costs nothing while idle. App tasks run in public subnets with a public IP and no inbound rules; databases go in private subnets. A NAT gateway (`enable_nat_gateway`) and interface endpoints (`interface_endpoints`) are opt-in because they cost money every hour.
